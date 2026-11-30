@@ -63,14 +63,9 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .shade { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 84% at 50% 48%, transparent 52%, rgb(0 0 0 / .5) 84%, #000 100%); }
 .shade::before, .shade::after { content: ""; position: absolute; inset: 0; }
 
-/* ---------- name and menu ---------- */
+/* ---------- the menu: three words, top left ---------- */
 .hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; padding: 22px 26px; }
 .hud > * { pointer-events: auto; width: fit-content; }
-/* the mountain mark (the summit of Mt. Shasta in ink) stands where a name would */
-.id { margin: -10px 0 0 -12px; }
-.id a { display: block; transition: transform .12s ease; }
-.id img { height: clamp(92px, 15vh, 148px); width: auto; }
-/* three brushed words under the name */
 .menu { display: grid; justify-items: start; margin: 2px 0 0 -4px; }
 .menu a { position: relative; display: block; transform: rotate(var(--r, -2deg)); transform-origin: left center; transition: transform .12s ease; }
 .menu img { height: clamp(34px, 5.2vh, 50px); width: auto; margin: -3px 0; }
@@ -130,9 +125,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .menu a:hover::after { opacity: 1; }
   .sheet a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
   .sheet a.proj__name:hover { background: none; transform: translateX(8px) rotate(-1.5deg); }
-  .player__btn:hover { transform: scale(1.18) rotate(-4deg); }
-  .id a:hover { transform: rotate(-2deg) scale(1.04); }
-  .panel__close:hover { transform: rotate(8deg) scale(1.15); }
+  .player__btn:hover { transform: scale(1.18) rotate(-4deg); }  .panel__close:hover { transform: rotate(8deg) scale(1.15); }
 }
 
 /* ---------- without JavaScript: no wall, but everything is still readable ---------- */
@@ -141,18 +134,16 @@ html:not(.js) .panel__scroll section + section { margin-top: 48px; }
 
 /* ---------- phones ---------- */
 @media (max-width: 759px) {
-  /* A phone shows the whole globe, floating between the name and the music player.
+  /* A phone shows the whole globe, floating between the three words and the music player.
      No blurred shadows or glows on the sets; they cost more than they show at this size. */
   .set { box-shadow: inset 0 2px 0 rgb(255 255 255 / .07); }
   .tube { box-shadow: 0 0 0 3px #060608, 0 0 0 4px #34343a; }
-  /* the name and the three words sit in one strip across the top, above the globe */
+  /* the three words sit in one strip across the top, above the globe */
   .hud { display: flex; align-items: center; justify-content: space-between; gap: 6px; inset: 0 0 auto 0; padding: 6px 8px 0 6px; }
   /* shading on the globe itself: it darkens toward its rim, like a lit ball */
   .shade { background: radial-gradient(circle at 50% 50%, transparent calc(var(--gr, 240px) * .5), rgb(0 0 0 / .62) calc(var(--gr, 240px) * .99), transparent var(--gr, 240px)); }
   /* a blue glow behind it */
   body { background: var(--night) radial-gradient(circle at 50% 50%, rgb(46 66 220 / .55) 0, rgb(30 44 170 / .4) calc(var(--gr, 240px) * .98), rgb(16 24 110 / .16) calc(var(--gr, 240px) * 1.18), transparent calc(var(--gr, 240px) * 1.5)); }
-  .id { margin: 0; flex: none; }
-  .id img { height: 62px; }
   .menu { display: flex; align-items: center; margin: 0; flex: none; }
   .menu a, .menu a:nth-child(n) { margin: 0; padding: 12px 1px; }
   .menu img { height: clamp(22px, 6.7vw, 30px); margin: 0; }
