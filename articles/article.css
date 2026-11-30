@@ -1,0 +1,92 @@
+/* =====================================================================
+   article.css — an article on mcerpa.com.
+   One sheet of drawing paper: the inked title, a manga page drawn from
+   the story, the words in one quiet column, and the inked mountain to
+   close. Same paper, ink and type as the home page's sheets.
+   ===================================================================== */
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../fonts/SpaceGrotesk-var.woff2') format('woff2');
+  font-weight: 300 700; font-display: swap;
+}
+
+:root { --ink: #0e0e10; --paper: #fbfbf8; --f-body: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: var(--paper) url(../assets/art/paper.webp); font: 400 19px/1.65 var(--f-body); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- top: my name (home) and the inked X (back to Articles) ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; max-width: 1040px; margin: 0 auto; padding: 18px 22px 0; }
+.top__name img { height: 64px; width: auto; }
+.top__close { display: grid; place-items: center; width: 44px; height: 44px; transition: transform .12s ease; }
+.top__close img { height: 34px; width: auto; }
+
+/* ---------- the article ---------- */
+.article { max-width: 800px; margin: 0 auto; padding: 0 20px 40px; }
+.title { margin: 18px auto 30px; max-width: 640px; }
+.title img { width: 100%; }
+.body { max-width: 34em; margin: 0 auto; }
+.body p { margin: 0 0 1.15em; }
+
+/* ---------- the manga page ----------
+   Four inked panels with slanted gutters. Each panel is a black shape; the art sits 4px inside it,
+   so the black reads as the panel's border. Balloons are hand-lettered images; their words are in the alt text. */
+.manga { position: relative; margin: 0 auto 56px; width: 100%; aspect-ratio: 760 / 1030; }
+.mp { position: absolute; background: var(--ink); }
+.mp .in { position: absolute; inset: 4px; overflow: hidden; clip-path: inherit; }
+.mp .in img { width: 100%; height: 100%; object-fit: cover; }
+.mp-a { left: 0; top: 0; width: 100%; height: 28%; clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+.mp-b { left: 0; top: 27%; width: 100%; height: 22%; clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 90%); }
+.mp-c { left: 0; top: 48.4%; width: 57.5%; height: 51.6%; clip-path: polygon(0 0, 100% 2.5%, 92% 100%, 0 100%); }
+.mp-d { left: 55.5%; top: 49.6%; width: 44.5%; height: 50.4%; clip-path: polygon(11% 0, 100% 2.7%, 100% 100%, 0 100%); }
+.mp-a img { object-position: 50% 55%; }
+.mp-d img { object-position: 45% 30%; }
+/* speech balloons: an ellipse with a tail, lettering inside */
+.bal { position: absolute; z-index: 1; margin: 0; padding: 0; background: var(--paper); border: 3px solid var(--ink); border-radius: 50%; }
+/* the lettering's margins are a share of the balloon's own width, so every balloon keeps the same proportions */
+.bal img { width: 78%; margin: 11% auto 12%; }
+.bal::after { content: ""; position: absolute; bottom: -15px; width: 20px; height: 24px; background: var(--paper); border: 3px solid var(--ink); border-top: 0; border-left: 0; transform: rotate(35deg) skew(18deg); }
+.bal-cfo { left: 3.5%; top: 14%; width: 33%; }
+.bal-cfo::after { right: 14%; }
+.bal-me { left: 5%; top: 5%; width: 58%; }
+.bal-me::after { right: 18%; }
+
+/* ---------- the end: back to Articles, and the mountain ---------- */
+/* tall enough that the mountain (about 1.33 times as tall as it is wide) starts below the last paragraph */
+.end { position: relative; max-width: 34em; margin: 48px auto 0; min-height: 500px; }
+.end__back { display: inline-block; margin-left: -14px; transition: transform .12s ease; }
+.end__back img { height: 62px; width: auto; }
+.end__mt { position: absolute; right: -14%; bottom: -40px; width: min(380px, 62%); pointer-events: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .top__close:hover { transform: rotate(8deg) scale(1.15); }
+  .end__back:hover { transform: translateX(6px) rotate(-1.5deg); }
+}
+
+/* ---------- phones: the manga page becomes a strip of panels, one under the other, so the balloons stay readable ---------- */
+@media (max-width: 639px) {
+  body { font-size: 17.5px; line-height: 1.6; }
+  .top { padding: 12px 14px 0; }
+  .top__name img { height: 46px; }
+  .article { padding: 0 16px 32px; }
+  .title { margin: 10px auto 22px; }
+  .manga { aspect-ratio: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 36px; }
+  .mp { position: relative; left: auto; top: auto; width: 100%; height: auto; }
+  .mp-a { aspect-ratio: 2.36; clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%); }
+  .mp-b { aspect-ratio: 1.65; margin-top: -10px; clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 94%); }
+  .mp-b img { object-position: 60% 50%; }
+  .mp-c { aspect-ratio: .82; margin-top: -8px; clip-path: polygon(0 0, 100% 4%, 100% 100%, 0 100%); }
+  .mp-d { aspect-ratio: 2.1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 90%); }
+  .mp-d img { object-position: 50% 28%; }
+  .bal { border-width: 2.5px; }
+  .bal-cfo { left: 3%; top: 12%; width: 54%; }
+  .bal-me { left: 4%; top: 5%; width: 66%; }
+  .end { min-height: 330px; }
+  .end__mt { right: -16px; width: 58%; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .001s !important; } }
