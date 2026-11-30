@@ -42,6 +42,14 @@
   addEventListener('keydown', function (e) { if (e.key === 'Escape') { viaKey = true; shut(); } });
   render();
 
+  // ---------- no pinch or double-tap zoom on the globe ----------
+  // The home page is one fixed screen, so zooming shows nothing new, and on iPhones it made Safari redraw all
+  // 51 screens at several times their size until it ran out of memory and crashed the page. iOS ignores
+  // user-scalable=no, so the pinch is stopped here (two-finger moves and Safari's gesture events) and in
+  // styles.css (touch-action). One-finger scrolling inside a page still works. Articles stay zoomable.
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
+  document.addEventListener('touchmove', function (e) { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
   // The pages' artwork is not needed to draw the globe, so it is fetched a moment later, once the globe is up.
   // By the time anyone opens a page it is already there.
   addEventListener('load', function () { setTimeout(function () { document.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; }); }, 2500); });
