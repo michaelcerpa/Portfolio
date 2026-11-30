@@ -4,7 +4,8 @@
 
    Kept light on purpose:
    - a screen plays only while it is inside the window and not hidden behind an open page
-   - phones load smaller copies of the clips and play at most 25 at once
+   - phones load smaller copies of the clips and play at most 16 at once
+   - if the page is zoomed in, every clip stops and unloads (still pictures only) to keep phones from running out of memory
    - if the device drops frames, the outer screens fall back to still pictures
    - visitors who ask for reduced motion get still pictures only                                */
 (function () {
@@ -84,11 +85,19 @@
   var refused = false;        // the browser said no to auto-play (Low Power Mode, strict settings)
   var ramp = 9;               // how many clips may be fetched so far: the middle nine first, then outward a few at a time
 
+  // Zoomed in (pinch zoom is blocked in site.js, but a phone's accessibility zoom can still do it): every screen
+  // stops and lets go of its clip, so only still pictures are left. Redrawing 51 screens at several times their size
+  // while clips play is what ran iPhones out of memory ("A problem repeatedly occurred").
+  var vv = window.visualViewport;
+  function zoomed() { return !!vv && vv.scale > 1.02; }
+  function unload() { vids.forEach(function (v) { if (!v.paused) v.pause(); if (v.getAttribute('src')) { v.removeAttribute('src'); v.load(); } }); }
+
   function tune() {
     if (still) return;
-    // On a phone at most 25 screens play at once, and the ones showing the most picture go first.
+    if (zoomed()) return unload();
+    // On a phone at most 16 screens play at once, and the ones showing the most picture go first.
     // That is the middle of the globe; the thin screens around its edge stay as still pictures.
-    var cap = SMALL ? 25 : 99, shown = [];
+    var cap = SMALL ? 16 : 99, shown = [];
     var pr = document.body.classList.contains('has-panel') && !panel.hidden ? panel.getBoundingClientRect() : null;
     vids.forEach(function (v) {
       var r = v.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -118,6 +127,7 @@
   // If auto-play was refused, the screens show their still frames, and the first tap, click or key press starts them.
   ['pointerdown', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { if (refused) { refused = false; tune(); } }, { passive: true }); });
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { fit(); tune(); }, 120); });
+  if (vv) vv.addEventListener('resize', function () { if (zoomed()) unload(); else { clearTimeout(rt); rt = setTimeout(tune, 200); } });
   addEventListener('pageshow', tune);
   document.addEventListener('visibilitychange', tune);
   document.addEventListener('sheet:change', function () { setTimeout(tune, 30); });

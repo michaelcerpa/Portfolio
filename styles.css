@@ -25,6 +25,8 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
+/* no pinch or double-tap zoom on the globe (see site.js); one-finger panning and scrolling still work */
+html { touch-action: pan-x pan-y; }
 body { margin: 0; overflow: hidden; color: var(--paper); font: 16px/1.5 var(--f-body); -webkit-font-smoothing: antialiased;
   /* dark everywhere; a faint blue backlight leaks between the sets */
   background: var(--night) radial-gradient(62% 56% at 50% 46%, rgb(34 52 190 / .34) 0%, rgb(14 22 110 / .2) 45%, transparent 78%); }
