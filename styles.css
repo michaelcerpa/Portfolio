@@ -66,9 +66,10 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 /* ---------- name and menu ---------- */
 .hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; padding: 22px 26px; }
 .hud > * { pointer-events: auto; width: fit-content; }
-.id { margin: -8px 0 0 -14px; }
-.id a { display: block; }
-.id img { height: clamp(78px, 12.5vh, 122px); width: auto; }
+/* the mountain mark (the summit of Mt. Shasta in ink) stands where a name would */
+.id { margin: -10px 0 0 -12px; }
+.id a { display: block; transition: transform .12s ease; }
+.id img { height: clamp(92px, 15vh, 148px); width: auto; }
 /* three brushed words under the name */
 .menu { display: grid; justify-items: start; margin: 2px 0 0 -4px; }
 .menu a { position: relative; display: block; transform: rotate(var(--r, -2deg)); transform-origin: left center; transition: transform .12s ease; }
@@ -130,6 +131,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
   .sheet a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
   .sheet a.proj__name:hover { background: none; transform: translateX(8px) rotate(-1.5deg); }
   .player__btn:hover { transform: scale(1.18) rotate(-4deg); }
+  .id a:hover { transform: rotate(-2deg) scale(1.04); }
   .panel__close:hover { transform: rotate(8deg) scale(1.15); }
 }
 
@@ -150,7 +152,7 @@ html:not(.js) .panel__scroll section + section { margin-top: 48px; }
   /* a blue glow behind it */
   body { background: var(--night) radial-gradient(circle at 50% 50%, rgb(46 66 220 / .55) 0, rgb(30 44 170 / .4) calc(var(--gr, 240px) * .98), rgb(16 24 110 / .16) calc(var(--gr, 240px) * 1.18), transparent calc(var(--gr, 240px) * 1.5)); }
   .id { margin: 0; flex: none; }
-  .id img { height: 58px; }
+  .id img { height: 62px; }
   .menu { display: flex; align-items: center; margin: 0; flex: none; }
   .menu a, .menu a:nth-child(n) { margin: 0; padding: 12px 1px; }
   .menu img { height: clamp(22px, 6.7vw, 30px); margin: 0; }
