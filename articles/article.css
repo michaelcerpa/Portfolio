@@ -19,9 +19,8 @@ img { display: block; max-width: 100%; height: auto; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---------- top: my name (home) and the inked X (back to Articles) ---------- */
-.top { display: flex; align-items: center; justify-content: space-between; max-width: 1040px; margin: 0 auto; padding: 18px 22px 0; }
-.top__name img { height: 64px; width: auto; }
+/* ---------- top: the inked X (back to Articles) ---------- */
+.top { display: flex; align-items: center; justify-content: flex-end; max-width: 1040px; margin: 0 auto; padding: 18px 22px 0; }
 .top__close { display: grid; place-items: center; width: 44px; height: 44px; transition: transform .12s ease; }
 .top__close img { height: 34px; width: auto; }
 
@@ -71,7 +70,6 @@ img { display: block; max-width: 100%; height: auto; }
 @media (max-width: 639px) {
   body { font-size: 17.5px; line-height: 1.6; }
   .top { padding: 12px 14px 0; }
-  .top__name img { height: 46px; }
   .article { padding: 0 16px 32px; }
   .title { margin: 10px auto 22px; }
   .manga { aspect-ratio: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 36px; }
