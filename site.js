@@ -1,9 +1,10 @@
-/* site.js — the three pages (About, Projects, Articles) and the music player.
+/* site.js — the pages (About, Projects) and the music player.
    The words themselves are in index.html. This file only opens and closes things. */
 (function () {
   // ---------- pages ----------
   // A menu word opens its page as a sheet of paper over the wall. Each page has its own address
-  // (mcerpa.com/#about, #projects, #articles), so links and the back button work.
+  // (mcerpa.com/#about, #projects), so links and the back button work. An address with no page (like an old
+  // #articles link) just shows the globe.
   var panel = document.getElementById('panel'), scroller = panel.querySelector('.panel__scroll');
   var sections = Array.prototype.slice.call(panel.querySelectorAll('[data-panel]'));
   var ids = sections.map(function (s) { return s.dataset.panel; });
@@ -46,7 +47,7 @@
   // The home page is one fixed screen, so zooming shows nothing new, and on iPhones it made Safari redraw all
   // 51 screens at several times their size until it ran out of memory and crashed the page. iOS ignores
   // user-scalable=no, so the pinch is stopped here (two-finger moves and Safari's gesture events) and in
-  // styles.css (touch-action). One-finger scrolling inside a page still works. Articles stay zoomable.
+  // styles.css (touch-action). One-finger scrolling inside a page still works.
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
   document.addEventListener('touchmove', function (e) { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
 
