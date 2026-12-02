@@ -28,6 +28,7 @@ img { display: block; max-width: 100%; height: auto; }
 .article { max-width: 800px; margin: 0 auto; padding: 0 20px 40px; }
 .body { max-width: 34em; margin: 0 auto; }
 .body p { margin: 0 0 1.15em; }
+.body strong { font-weight: 700; }   /* the few lines that carry the argument */
 
 /* ---------- the manga page ----------
    Four inked panels, two to a row, so each pair sits on the same level: the ballpark and the head of finance's stare,
