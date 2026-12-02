@@ -1,7 +1,7 @@
 /* =====================================================================
    styles.css — the mcerpa.com home page.
-   A wall of old tube TVs fills the window. In front of it: a few words and
-   a tiny music player, all drawn in ink. A word opens one sheet
+   A wall of old tube TVs fills the window. In front of it: my name, three
+   words, and a tiny music player, all drawn in ink. A word opens one sheet
    of drawing paper. No scrolling page, no boxes, no buttons.
    The commute pages (/bus, /presidio) have their own styles.
    ===================================================================== */
@@ -65,7 +65,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .shade { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 84% at 50% 48%, transparent 52%, rgb(0 0 0 / .5) 84%, #000 100%); }
 .shade::before, .shade::after { content: ""; position: absolute; inset: 0; }
 
-/* ---------- the menu: the words, top left ---------- */
+/* ---------- the menu: three words, top left ---------- */
 .hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; padding: 22px 26px; }
 .hud > * { pointer-events: auto; width: fit-content; }
 .menu { display: grid; justify-items: start; margin: 2px 0 0 -4px; }
@@ -90,7 +90,7 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .player__time { grid-row: 2; margin-top: -3px; font: 700 10.5px/1 var(--f-body); letter-spacing: .04em; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); text-shadow: var(--halo); }
 .player__time { grid-column: 3; justify-self: end; margin-right: 5px; }
 
-/* ---------- the pages: one sheet of drawing paper with the inked mountain on it ---------- */
+/* ---------- the three pages: one sheet of drawing paper with the inked mountain on it ---------- */
 .panel { --mh: 92vh; position: fixed; z-index: 20; top: 4vh; bottom: 4vh; right: 3vw; width: min(1000px, 68vw); overflow: hidden; overflow: clip; color: var(--ink);
   background: var(--paper) url(assets/art/paper.webp); box-shadow: inset 0 0 0 4px var(--ink); filter: drop-shadow(12px 12px 0 var(--ink)); animation: slap .16s ease-out both;
   /* hand-cut edges */
@@ -136,11 +136,11 @@ html:not(.js) .panel__scroll section + section { margin-top: 48px; }
 
 /* ---------- phones ---------- */
 @media (max-width: 759px) {
-  /* A phone shows the whole globe, floating between the words and the music player.
+  /* A phone shows the whole globe, floating between the three words and the music player.
      No blurred shadows or glows on the sets; they cost more than they show at this size. */
   .set { box-shadow: inset 0 2px 0 rgb(255 255 255 / .07); }
   .tube { box-shadow: 0 0 0 3px #060608, 0 0 0 4px #34343a; }
-  /* the words sit in one strip across the top, above the globe */
+  /* the three words sit in one strip across the top, above the globe */
   .hud { display: flex; align-items: center; justify-content: space-between; gap: 6px; inset: 0 0 auto 0; padding: 6px 8px 0 6px; }
   /* shading on the globe itself: it darkens toward its rim, like a lit ball */
   .shade { background: radial-gradient(circle at 50% 50%, transparent calc(var(--gr, 240px) * .5), rgb(0 0 0 / .62) calc(var(--gr, 240px) * .99), transparent var(--gr, 240px)); }
