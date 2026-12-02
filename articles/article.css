@@ -30,7 +30,7 @@ img { display: block; max-width: 100%; height: auto; }
 .body p { margin: 0 0 1.15em; }
 
 /* ---------- the manga page ----------
-   Four inked panels, two to a row, so each pair sits on the same level: the ballpark and the CFO's stare,
+   Four inked panels, two to a row, so each pair sits on the same level: the ballpark and the head of finance's stare,
    then my beer and the dome. Each panel is black; the art sits 4px inside it, so the black reads as the
    panel's border. Balloons are hand-lettered images (their words are in the alt text) and may break out
    of their panel, the way manga balloons do. */
