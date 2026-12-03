@@ -108,22 +108,41 @@ figure.ink figcaption { margin-top: 14px; text-align: center; font-size: 13px; l
 .chk li { display: flex; align-items: center; gap: 10px; }
 .out-row { display: flex; gap: 6px; align-items: stretch; }
 .out-row .fb { flex: 1; }
+.sys-top > .fork-in, .sys-top > .down-in { display: none; }   /* phones only, below */
 
-/* ---------- phones: the figures stack into one column, arrows turn to point down ---------- */
+/* ---------- phones ----------
+   The comparison stacks. The systems diagram keeps its shape, because the shape is the point: two things go
+   into My Claude, and it splits into three jobs. On a desktop the inputs sit either side of My Claude; on a
+   phone they sit side by side above it and join, pointing down. The three jobs stay side by side, smaller. */
 @media (max-width: 639px) {
   .manga { margin-top: 40px; }   /* this comic's balloon stays inside its panel, so less room above than the first article */
   .plan { grid-template-columns: 1fr; }
-  .sys-top { grid-template-columns: 1fr; }
-  .sys-top .arr, .arr-l .arr { transform: rotate(90deg); justify-self: center; }
-  .arr-l { justify-content: center; transform: none; }
-  .arr-l .arr { transform: rotate(-90deg); }
-  .sys-low { grid-template-columns: 1fr; gap: 10px; }
-  .sl-note { grid-column: 1; margin-top: -2px; order: 1; }
-  .sys-low > .br:first-child { order: 0; }
-  .sys-low > .br:not(:first-child), .sl-span { order: 2; }
-  .sl-span { grid-column: 1; grid-row: auto; }
+  .sys-top { grid-template-columns: 1fr 1fr; grid-template-areas: "hold ctx" "fork fork" "into into" "claude claude"; gap: 0 10px; }
+  .sys-top > .fb:first-child { grid-area: hold; }
+  .sys-top > .ctx { grid-area: ctx; box-shadow: 4px 4px 0 var(--paper), 4px 4px 0 3px var(--ink); }
+  .sys-top > .fb-dark { grid-area: claude; }
+  .sys-top > .arr, .sys-top > .arr-l { display: none; }
+  .sys-top > .fork-in { display: block; grid-area: fork; height: 22px; }
+  .sys-top > .down-in { display: flex; grid-area: into; }
+  .down-in .arr { margin: 0 0 2px; }
+  .fb { padding: 10px 8px 9px; }
+  .fb .lt { font-size: 21px; }
+  .fb small { font-size: 12.5px; }
+  .ctx { padding: 9px 10px; }
+  .ctx .lt { font-size: 19px; }
+  .ctx ul { font-size: 12.5px; }
+  .fork { height: 26px; }
+  .sys-low { gap: 0 6px; }
+  .br { border-width: 3px; }
+  .br-h { padding: 7px 7px 5px; font-size: clamp(13px, 4.4vw, 19px); border-bottom-width: 2.5px; }
+  .br p:not(.br-h) { margin: 7px 7px 0; font-size: 12.5px; line-height: 1.3; }
+  .br p.br-end { padding: 9px 0 8px; }
+  .sl-note { margin: 8px 2px 0; font-size: 11.5px; }
+  .chk { border-width: 3px; }
+  .chk-h { padding: 7px 9px 5px; font-size: clamp(14px, 4.6vw, 19px); }
+  .chk ol { padding: 8px 9px 10px; gap: 7px; font-size: 13px; }
+  .chk li { align-items: flex-start; gap: 7px; }
+  .chk .pin { width: 20px; height: 20px; font-size: 11px; }
   .out-row { flex-direction: column; }
   .out-row .arr { transform: rotate(90deg); align-self: center; }
-  .fork { display: none; }
-  .down { display: flex; }
 }
