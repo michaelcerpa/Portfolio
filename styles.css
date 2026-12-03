@@ -112,6 +112,8 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 /* links are words with an ink underline. On hover the ink floods the word. */
 .sheet a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 4px; }
 .sheet .reach { margin-top: 30px; display: grid; gap: 8px; justify-items: start; }
+/* the list of articles: lines of one title sit close, and titles sit apart, so a two-line title reads as one */
+.sheet [data-panel="articles"] p { margin-bottom: 20px; line-height: 1.35; text-wrap: balance; }
 /* a project: its name in ink, then one line */
 .proj { margin: 0 0 20px; }
 .proj__name { display: inline-block; margin: 0 0 -6px -10px; transition: transform .12s ease; }
@@ -161,17 +163,20 @@ html:not(.js) .panel__scroll section + section { margin-top: 48px; }
   /* the sheet fills the screen under the top strip. Words on top, mountain below. */
   .panel { --mh: calc((100vh - 74px) * .3); --mh: calc((100dvh - 74px) * .3); top: 74px; left: 0; right: 0; bottom: 0; width: auto; clip-path: none; filter: none; box-shadow: inset 0 4px 0 var(--ink); }
   body[data-open="about"] .panel { --mh: calc((100vh - 74px) * .5); --mh: calc((100dvh - 74px) * .5); }
-  /* words first, then the mountain takes all the room that is left, shown whole and never cut off */
-  .panel { display: flex; flex-direction: column; }
-  .panel__scroll { order: 1; flex: 0 1 auto; width: 100%; height: auto; padding: 26px 22px 0; }
-  .mt { order: 2; position: relative; right: auto; bottom: auto; height: auto; aspect-ratio: auto; flex: 1 1 0; min-height: 120px; margin-top: 4px; }
+  /* words first, then the mountain. The whole sheet scrolls as one page: the words always get the room they need
+     (never sliced off mid-line), and the mountain fills what is left below them, shown whole. */
+  .panel { display: flex; flex-direction: column; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+  .panel__scroll { order: 1; flex: none; width: 100%; height: auto; padding: 26px 22px 0; overflow: visible; }
+  .mt { order: 2; position: relative; right: auto; bottom: auto; height: auto; aspect-ratio: auto; flex: 1 0 auto; min-height: 200px; margin-top: 4px; }
   .mt__peak { object-fit: contain; object-position: right bottom; }
   .sheet p { font-size: 17px; }
-  .sheet .hi { margin: -8px 0 12px -14px; } .sheet .hi img { height: 62px; }
+  .sheet .hi { margin: -8px 0 12px -14px; } .sheet .hi img { height: auto; width: min(328px, calc(100% - 40px)); }   /* shrinks on the narrowest phones, clear of the X */
   .sheet h2 { margin: -10px 0 0 -16px; } .sheet h2 img { height: 58px; }
   .sheet .reach { margin-top: 18px; }
-  .proj { margin-bottom: 5px; } .proj__name img { height: 38px; } .proj p { font-size: 15px; line-height: 1.36; max-width: none; }
-  .panel__close { top: 10px; right: 10px; }
+  /* more room between projects than inside one, so each name reads with its own line */
+  .proj { margin-bottom: 22px; } .proj__name img { height: 38px; } .proj p { font-size: 15px; line-height: 1.45; max-width: none; }
+  /* the X stays at the top right while the sheet scrolls */
+  .panel__close { position: sticky; top: 10px; right: auto; flex: none; align-self: flex-end; margin: 10px 10px -54px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
