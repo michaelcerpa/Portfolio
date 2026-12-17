@@ -103,7 +103,11 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 .mt { position: absolute; right: -5%; bottom: -3%; height: 100%; aspect-ratio: 3 / 4; pointer-events: none; }
 .mt__peak { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* the words: one narrow column on clean paper, left of the mountain */
-.panel__scroll { position: relative; z-index: 1; width: 46%; height: 100%; padding: 52px 0 40px 56px; overflow-y: auto; overscroll-behavior: contain; }
+.panel__scroll { position: relative; z-index: 1; width: 46%; height: 100%; padding: 52px 0 40px 56px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgb(0 0 0 / .3) transparent; }
+/* a mouse shows a scrollbar beside the words: a thin ink line, no grey track */
+.panel__scroll::-webkit-scrollbar { width: 6px; }
+.panel__scroll::-webkit-scrollbar-track { background: transparent; }
+.panel__scroll::-webkit-scrollbar-thumb { background: rgb(0 0 0 / .3); border-radius: 3px; }
 .sheet p { margin: 0 0 16px; max-width: 24em; font: 400 18px/1.5 var(--f-body); }
 .sheet .hi { margin: -14px 0 14px -22px; max-width: none; }
 .sheet .hi img { height: 84px; width: auto; max-width: none; }
@@ -112,8 +116,6 @@ img { display: block; user-select: none; -webkit-user-drag: none; }
 /* links are words with an ink underline. On hover the ink floods the word. */
 .sheet a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 4px; }
 .sheet .reach { margin-top: 30px; display: grid; gap: 8px; justify-items: start; }
-/* the list of articles: lines of one title sit close, and titles sit apart, so a two-line title reads as one */
-.sheet [data-panel="articles"] p { margin-bottom: 20px; line-height: 1.35; text-wrap: balance; }
 /* a project: its name in ink, then one line */
 .proj { margin: 0 0 20px; }
 .proj__name { display: inline-block; margin: 0 0 -6px -10px; transition: transform .12s ease; }
